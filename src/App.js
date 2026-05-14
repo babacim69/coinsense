@@ -9,6 +9,8 @@ const CoinSenseApp = () => {
   const [discount, setDiscount] = useState(0);
   const [selectedPlan, setSelectedPlan] = useState('4week');
   const [userName, setUserName] = useState('');
+  const [telegramLinked, setTelegramLinked] = useState(false);
+  const telegramPairCode = '0ac8c7';
 
   // Quiz questions based on Finelo's structure
   const quizQuestions = [
@@ -481,6 +483,52 @@ const CoinSenseApp = () => {
 
     const Portfolio = () => (
       <div className="p-6">
+        <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 mb-6">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center">
+              <MessageCircle size={18} className={`mr-2 ${telegramLinked ? 'text-green-400' : 'text-gray-400'}`} />
+              <h3 className="font-bold">Telegram</h3>
+            </div>
+            {telegramLinked ? (
+              <span className="text-xs bg-green-900/40 text-green-400 px-2 py-1 rounded">Linked</span>
+            ) : (
+              <span className="text-xs bg-gray-800 text-gray-400 px-2 py-1 rounded">Not linked</span>
+            )}
+          </div>
+          {telegramLinked ? (
+            <div className="text-sm text-gray-300">
+              Alerts and AI mentor replies will be delivered to your Telegram.
+              <button
+                onClick={() => setTelegramLinked(false)}
+                className="block mt-3 text-xs text-gray-400 underline"
+              >
+                Unlink
+              </button>
+            </div>
+          ) : (
+            <>
+              <p className="text-sm text-gray-400 mb-3">
+                Send this pair code to <span className="text-green-400">@CoinSenseBot</span> on Telegram to link your account.
+              </p>
+              <div className="flex items-center justify-between bg-black border border-gray-700 rounded-lg p-3 mb-3">
+                <span className="font-mono text-lg tracking-widest text-green-400">{telegramPairCode}</span>
+                <button
+                  onClick={() => navigator.clipboard?.writeText(telegramPairCode)}
+                  className="text-xs text-gray-400 hover:text-green-400"
+                >
+                  Copy
+                </button>
+              </div>
+              <button
+                onClick={() => setTelegramLinked(true)}
+                className="w-full bg-green-500 text-black py-2 rounded-lg font-bold text-sm"
+              >
+                I've sent the code
+              </button>
+            </>
+          )}
+        </div>
+
         <div className="bg-green-900/30 border border-green-400 rounded-lg p-4 mb-6">
           <h3 className="font-bold text-green-400 mb-2">Practice Portfolio</h3>
           <div className="text-2xl font-bold mb-1">$10,000.00</div>
